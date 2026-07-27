@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patiala House — Punjabi &amp; Mughlai Dining, Patia, Bhubaneswar</title>
+<meta name="description" content="Patiala House — authentic Punjabi, North Indian &amp; Mughlai dining in Patia, Bhubaneswar. Butter chicken, tandoori, biryani, lassi and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1F1512;
+    --maroon:#7A1F2B;
+    --maroon-deep:#5A1620;
+    --gold:#C9932B;
+    --gold-bright:#E4B24A;
+    --cream:#F3E9D8;
+    --cream-soft:#EEDFC4;
+    --leaf:#33503E;
+    --line: rgba(201,147,43,0.35);
+    --shadow: 0 18px 40px rgba(0,0,0,0.35);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Mukta', sans-serif;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Yatra One', cursive;
+    font-weight:400;
+    letter-spacing:0.5px;
+    line-height:1.15;
+    margin:0;
+  }
+  .eyebrow{
+    font-family:'Work Sans', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.22em;
+    font-size:0.72rem;
+    font-weight:600;
+    color:var(--gold);
+  }
+  a{color:inherit;}
+  img,svg{display:block; max-width:100%;}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 28px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Work Sans', sans-serif;
+    font-weight:600; font-size:0.92rem;
+    letter-spacing:0.03em;
+    padding:14px 28px;
+    border-radius:2px;
+    text-decoration:none;
+    cursor:pointer;
+    border:1.5px solid transparent;
+    transition:transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn:focus-visible{outline:3px solid var(--gold-bright); outline-offset:3px;}
+  .btn-gold{ background:var(--gold); color:var(--ink); }
+  .btn-gold:hover{ background:var(--gold-bright); }
+  .btn-outline{ border-color:var(--cream); color:var(--cream); }
+  .btn-outline:hover{ background:rgba(243,233,216,0.1); }
+  .btn-outline-dark{ border-color:var(--maroon); color:var(--maroon); }
+  .btn-outline-dark:hover{ background:var(--maroon); color:var(--cream); }
+
+  /* ---------- Thali ring divider (signature motif) ---------- */
+  .thali{
+    width:46px; height:46px; margin:0 auto;
+    border-radius:50%;
+    border:2px solid var(--gold);
+    position:relative;
+    flex-shrink:0;
+  }
+  .thali::before{
+    content:"";
+    position:absolute; inset:7px;
+    border-radius:50%;
+    border:1px solid var(--gold);
+  }
+  .thali::after{
+    content:"";
+    position:absolute; inset:17px;
+    border-radius:50%;
+    background:var(--gold);
+  }
+  .divider-row{
+    display:flex; align-items:center; gap:18px;
+    max-width:340px; margin:0 auto;
+  }
+  .divider-row .line{ flex:1; height:1px; background:var(--line); }
+
+  /* ---------- Truck-art border strip ---------- */
+  .truck-strip{
+    height:14px;
+    background-image: repeating-linear-gradient(45deg, var(--gold) 0 8px, transparent 8px 16px);
+    opacity:0.9;
+  }
+  .truck-strip.dark{
+    background-image: repeating-linear-gradient(45deg, var(--maroon) 0 8px, transparent 8px 16px);
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(31,21,18,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(201,147,43,0.25);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px;
+    color:var(--cream);
+    text-decoration:none;
+  }
+  .brand .display{ font-size:1.5rem; color:var(--cream); }
+  .brand small{
+    display:block;
+    font-family:'Work Sans', sans-serif;
+    font-size:0.62rem;
+    letter-spacing:0.24em;
+    color:var(--gold);
+    text-transform:uppercase;
+  }
+  .navlinks{
+    display:flex; align-items:center; gap:34px;
+    font-family:'Work Sans', sans-serif;
+    font-size:0.86rem; font-weight:500;
+  }
+  .navlinks a{
+    color:var(--cream-soft); text-decoration:none;
+    position:relative; padding:6px 0;
+  }
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:0;
+    width:0; height:1px; background:var(--gold);
+    transition:width .25s ease;
+  }
+  .navlinks a:hover::after{ width:100%; }
+  .navlinks a:hover{ color:var(--gold-bright); }
+  .navlinks .btn{ padding:10px 20px; font-size:0.8rem; }
+  .navToggle{ display:none; background:none; border:none; color:var(--cream); font-size:1.6rem; cursor:pointer; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex; align-items:center;
+    background:
+      radial-gradient(ellipse 900px 600px at 82% 12%, rgba(201,147,43,0.18), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 10% 90%, rgba(122,31,43,0.35), transparent 60%),
+      var(--ink);
+    color:var(--cream);
+    overflow:hidden;
+    padding-top:76px;
+  }
+  .hero-rings{
+    position:absolute; right:-140px; top:50%; transform:translateY(-50%);
+    width:620px; height:620px;
+    opacity:0.9;
+  }
+  .hero-rings svg{ width:100%; height:100%; }
+  .hero-inner{
+    position:relative; z-index:2;
+    max-width:640px;
+    padding:80px 0 100px;
+  }
+  .hero .eyebrow{ margin-bottom:18px; display:block; }
+  .hero h1{
+    font-size:clamp(3rem, 8vw, 5.4rem);
+    color:var(--cream);
+  }
+  .hero h1 span{ color:var(--gold-bright); }
+  .hero p.lede{
+    font-family:'Mukta', sans-serif;
+    font-size:1.18rem;
+    font-weight:400;
+    color:var(--cream-soft);
+    max-width:480px;
+    margin:26px 0 38px;
+    line-height:1.6;
+  }
+  .hero-cta{ display:flex; gap:16px; flex-wrap:wrap; }
+  .hero-meta{
+    margin-top:56px;
+    display:flex; gap:38px; flex-wrap:wrap;
+    font-family:'Work Sans', sans-serif;
+  }
+  .hero-meta .stat b{
+    display:block; font-family:'Yatra One',cursive; font-size:1.8rem; color:var(--gold-bright); font-weight:400;
+  }
+  .hero-meta .stat span{
+    font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--cream-soft); opacity:0.8;
+  }
+
+  /* ---------- Section shells ---------- */
+  section{ padding:110px 0; position:relative; }
+  .section-head{ text-align:center; max-width:640px; margin:0 auto 64px; }
+  .section-head h2{ font-size:clamp(2.1rem,4vw,2.9rem); margin:14px 0 18px; }
+  .section-head p{ color:#4a3a33; font-size:1.05rem; line-height:1.7; }
+  .section-dark{ background:var(--ink); color:var(--cream); }
+  .section-dark .section-head p{ color:var(--cream-soft); }
+  .section-maroon{ background:var(--maroon); color:var(--cream); }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center;
+  }
+  .about-copy p{ font-size:1.05rem; line-height:1.85; color:#3d2f29; margin-bottom:18px; }
+  .about-copy .eyebrow{ color:var(--maroon); margin-bottom:14px; display:block; }
+  .about-art{
+    aspect-ratio:1/1.05;
+    border-radius:4px;
+    position:relative;
+    background:var(--maroon);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .about-art svg{ width:78%; }
+
+  /* ---------- Dishes / Signature ---------- */
+  .dish-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:28px;
+  }
+  .dish-card{
+    background:#231913;
+    border:1px solid rgba(201,147,43,0.22);
+    border-radius:4px;
+    padding:34px 24px 30px;
+    text-align:center;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .dish-card:hover{ transform:translateY(-6px); border-color:var(--gold); }
+  .dish-ring{
+    width:96px; height:96px; margin:0 auto 22px;
+    border-radius:50%;
+    border:1.5px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .dish-ring::before{ content:""; position:absolute; inset:6px; border-radius:50%; border:1px solid rgba(201,147,43,0.5); z-index:2; pointer-events:none; }
+  .dish-ring svg{ width:38px; height:38px; }
+  .dish-ring img{
+    position:absolute; inset:8px;
+    width:calc(100% - 16px); height:calc(100% - 16px);
+    border-radius:50%;
+    object-fit:cover;
+  }
+  .dish-card h3{ font-size:1.2rem; color:var(--cream); margin-bottom:8px; }
+  .dish-card p{ font-family:'Work Sans',sans-serif; font-size:0.85rem; color:var(--cream-soft); opacity:0.85; line-height:1.5; }
+
+  /* ---------- Menu board ---------- */
+  .menu-tabs{
+    display:flex; justify-content:center; gap:10px; flex-wrap:wrap;
+    margin-bottom:56px;
+    font-family:'Work Sans',sans-serif;
+  }
+  .menu-tabs button{
+    font-family:inherit; font-size:0.82rem; font-weight:600;
+    letter-spacing:0.04em; text-transform:uppercase;
+    padding:10px 20px; border-radius:20px;
+    border:1px solid var(--maroon);
+    background:transparent; color:var(--maroon);
+    cursor:pointer; transition:all .25s ease;
+  }
+  .menu-tabs button.active, .menu-tabs button:hover{
+    background:var(--maroon); color:var(--cream);
+  }
+  .menu-panel{ display:none; }
+  .menu-panel.active{ display:block; animation:fadein .4s ease; }
+  @keyframes fadein{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+  .menu-list{
+    display:grid; grid-template-columns:1fr 1fr; gap:0 60px;
+  }
+  .menu-item{
+    display:flex; justify-content:space-between; align-items:baseline;
+    gap:16px;
+    padding:18px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .menu-item .name{ font-size:1.08rem; font-weight:600; }
+  .menu-item .tag{
+    font-family:'Work Sans',sans-serif; font-weight:400; font-size:0.78rem;
+    color:#6b5a50; display:block; margin-top:3px;
+  }
+  .menu-item .price{
+    font-family:'Work Sans',sans-serif; font-weight:600; color:var(--maroon);
+    white-space:nowrap;
+  }
+  .menu-note{
+    text-align:center; margin-top:44px; font-family:'Work Sans',sans-serif;
+    font-size:0.85rem; color:#6b5a50;
+  }
+
+  /* ---------- Gallery strip (illustrative) ---------- */
+  .gallery{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:4px;
+  }
+  .gallery .g{
+    aspect-ratio:3/4; background:var(--maroon-deep);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+    position:relative;
+  }
+  .gallery .g:nth-child(2n){ background:var(--ink); }
+  .gallery .g svg{ width:44%; opacity:0.85; }
+  .gallery .g img{
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .5s ease;
+  }
+  .gallery .g:hover img{ transform:scale(1.08); }
+
+  /* ---------- Testimonials ---------- */
+  .quote-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:30px;
+  }
+  .quote-card{
+    background:var(--cream-soft);
+    border-left:3px solid var(--gold);
+    padding:32px 28px;
+    border-radius:2px;
+  }
+  .quote-card p{ font-size:1rem; line-height:1.7; color:#3d2f29; margin-bottom:18px; font-style:italic; }
+  .quote-card .who{ font-family:'Work Sans',sans-serif; font-size:0.8rem; font-weight:600; color:var(--maroon); text-transform:uppercase; letter-spacing:0.05em; }
+
+  /* ---------- Visit / contact ---------- */
+  .visit-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:60px;
+  }
+  .info-block{ margin-bottom:34px; }
+  .info-block .eyebrow{ margin-bottom:10px; display:block; }
+  .info-block .val{ font-size:1.15rem; font-family:'Work Sans',sans-serif; font-weight:500; }
+  .info-block .val a{ text-decoration:none; border-bottom:1px solid var(--gold); }
+  .hours-table{ width:100%; font-family:'Work Sans',sans-serif; font-size:0.95rem; }
+  .hours-table td{ padding:7px 0; border-bottom:1px solid rgba(243,233,216,0.12); }
+  .hours-table td:last-child{ text-align:right; color:var(--gold-bright); font-weight:500; }
+  .map-frame{
+    border-radius:4px; overflow:hidden; border:1px solid rgba(201,147,43,0.3);
+    box-shadow:var(--shadow);
+    min-height:420px;
+    position:relative;
+    background:
+      linear-gradient(135deg, rgba(122,31,43,0.08) 0%, transparent 40%),
+      repeating-linear-gradient(0deg, rgba(122,31,43,0.06) 0, rgba(122,31,43,0.06) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(90deg, rgba(122,31,43,0.06) 0, rgba(122,31,43,0.06) 1px, transparent 1px, transparent 64px),
+      #EEDFC4;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+  }
+  .map-frame .map-road{
+    position:absolute; background:rgba(122,31,43,0.14);
+  }
+  .map-card{
+    position:relative; z-index:2;
+    padding:36px 30px;
+  }
+  .map-pin{ margin:0 auto 18px; width:52px; height:52px; }
+  .map-card .addr{
+    font-family:'Work Sans',sans-serif; font-size:0.95rem; color:#4a3a33;
+    max-width:260px; margin:0 auto 22px; line-height:1.6;
+  }
+  .map-card .btn{ font-size:0.85rem; padding:12px 24px; }
+
+  footer{
+    background:var(--ink); color:var(--cream-soft);
+    padding:50px 0 30px;
+    font-family:'Work Sans',sans-serif; font-size:0.85rem;
+  }
+  .foot-row{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    padding-top:26px; margin-top:26px; border-top:1px solid rgba(243,233,216,0.12);
+  }
+  .foot-brand{ display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+  .foot-brand .display{ font-size:1.3rem; color:var(--cream); }
+  .foot-links{ display:flex; gap:22px; }
+  .foot-links a{ text-decoration:none; color:var(--cream-soft); }
+  .foot-links a:hover{ color:var(--gold-bright); }
+
+  /* ---------- Booking form ---------- */
+  .book-grid{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:start;
+  }
+  .book-copy .eyebrow{ color:var(--gold); display:block; margin-bottom:10px; }
+  .book-copy h2{ color:var(--cream); font-size:2.2rem; margin-bottom:20px; }
+  .book-copy p{ color:var(--cream-soft); line-height:1.75; font-size:1.02rem; margin-bottom:16px; }
+  .book-copy .book-alt{
+    margin-top:30px; padding-top:26px; border-top:1px solid rgba(243,233,216,0.15);
+    font-family:'Work Sans',sans-serif; font-size:0.9rem;
+  }
+  .book-copy .book-alt a{ color:var(--gold-bright); text-decoration:none; border-bottom:1px solid var(--gold-bright); }
+
+  .book-form{
+    background:var(--cream);
+    border-radius:4px;
+    padding:40px;
+    box-shadow:var(--shadow);
+  }
+  .field{ margin-bottom:22px; }
+  .field label{
+    display:block; font-family:'Work Sans',sans-serif; font-size:0.78rem;
+    font-weight:600; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--maroon); margin-bottom:8px;
+  }
+  .field input{
+    width:100%; padding:13px 14px;
+    font-family:'Mukta', sans-serif; font-size:1rem;
+    border:1.5px solid rgba(122,31,43,0.25); border-radius:2px;
+    background:#fff; color:var(--ink);
+    transition:border-color .2s ease;
+  }
+  .field input:focus{
+    outline:none; border-color:var(--maroon);
+  }
+  .field input:focus-visible{
+    outline:3px solid var(--gold-bright); outline-offset:2px;
+  }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .book-form .btn{ width:100%; justify-content:center; margin-top:6px; }
+  .book-form .btn-gold[disabled]{ opacity:0.6; cursor:not-allowed; transform:none; }
+  .form-status{
+    margin-top:16px; font-family:'Work Sans',sans-serif; font-size:0.85rem;
+    padding:12px 14px; border-radius:2px; display:none;
+  }
+  .form-status.show{ display:block; }
+  .form-status.ok{ background:rgba(51,80,62,0.12); color:var(--leaf); border:1px solid rgba(51,80,62,0.3); }
+  .form-status.err{ background:rgba(122,31,43,0.1); color:var(--maroon); border:1px solid rgba(122,31,43,0.25); }
+
+  /* ---------- Floating WhatsApp button ---------- */
+  .wa-float{
+    position:fixed; right:24px; bottom:24px; z-index:60;
+    width:60px; height:60px; border-radius:50%;
+    background:#25D366;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 26px rgba(0,0,0,0.35);
+    text-decoration:none;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .wa-float:hover{ transform:translateY(-3px) scale(1.05); box-shadow:0 14px 30px rgba(0,0,0,0.4); }
+  .wa-float:focus-visible{ outline:3px solid var(--gold-bright); outline-offset:3px; }
+  .wa-float svg{ width:30px; height:30px; }
+  .wa-tooltip{
+    position:absolute; right:72px; top:50%; transform:translateY(-50%);
+    background:var(--ink); color:var(--cream);
+    font-family:'Work Sans',sans-serif; font-size:0.8rem; font-weight:500;
+    padding:8px 14px; border-radius:4px; white-space:nowrap;
+    opacity:0; pointer-events:none; transition:opacity .25s ease;
+  }
+  .wa-float:hover .wa-tooltip{ opacity:1; }
+
+  @media (max-width: 900px){
+    .navlinks{ display:none; }
+    .navToggle{ display:block; }
+    .about-grid, .visit-grid, .book-grid{ grid-template-columns:1fr; }
+    .book-form{ padding:28px; }
+    .field-row{ grid-template-columns:1fr; }
+    .wa-tooltip{ display:none; }
+    .dish-grid{ grid-template-columns:repeat(2,1fr); }
+    .menu-list{ grid-template-columns:1fr; }
+    .gallery{ grid-template-columns:repeat(3,1fr); }
+    .quote-grid{ grid-template-columns:1fr; }
+    .hero-rings{ opacity:0.35; width:440px; height:440px; right:-160px; }
+    section{ padding:76px 0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; animation:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#top">
+      <div class="thali" style="width:34px;height:34px;"></div>
+      <div>
+        <span class="display">Patiala House</span>
+        <small>Patia · Bhubaneswar</small>
+      </div>
+    </a>
+    <div class="navlinks">
+      <a href="#about">Our Story</a>
+      <a href="#dishes">Signatures</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit</a>
+      <a href="#book">Book a Table</a>
+      <a class="btn btn-gold" href="#book">Book a Table</a>
+    </div>
+    <button class="navToggle" aria-label="Menu">☰</button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-rings" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <circle cx="200" cy="200" r="196" fill="none" stroke="#C9932B" stroke-opacity="0.35" stroke-width="1"/>
+        <circle cx="200" cy="200" r="160" fill="none" stroke="#C9932B" stroke-opacity="0.5" stroke-width="1"/>
+        <circle cx="200" cy="200" r="120" fill="none" stroke="#E4B24A" stroke-opacity="0.6" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="80" fill="none" stroke="#C9932B" stroke-opacity="0.4" stroke-width="1"/>
+        <circle cx="200" cy="200" r="40" fill="#7A1F2B" fill-opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="wrap">
+      <div class="hero-inner">
+        <span class="eyebrow">Punjabi · North Indian · Mughlai</span>
+        <h1>Patiala <span>House</span></h1>
+        <p class="lede">A dhaba-hearted dining room on KIIT Road — slow-cooked dal makhani, char-licked tandoori and biryani worth the wait, served the way Patiala taught us: generous, and without apology.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#menu">View the Menu</a>
+          <a class="btn btn-outline" href="tel:+919090880099">+91 90908 80099</a>
+        </div>
+        <div class="hero-meta">
+          <div class="stat"><b>4.1★</b><span>Google Rating</span></div>
+          <div class="stat"><b>8:30–22:30</b><span>Open Daily</span></div>
+          <div class="stat"><b>Dine-in · Outdoor</b><span>Seating</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="truck-strip"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <span class="eyebrow">Our Story</span>
+        <h2 class="display" style="color:var(--maroon); font-size:2.4rem; margin-bottom:22px;">A taste of Patiala, plated in Patia</h2>
+        <p>Patiala House opened its doors on KIIT Road with one idea: bring the unhurried, generous cooking of Punjab to Bhubaneswar, without cutting corners on the ghee, the marination time, or the char.</p>
+        <p>The dining room is built around traditional Punjabi decor and warm, low light — the kind of place families settle into for a long lunch and friends return to after a late shift. Our kitchen leans on tandoor and handi, letting slow heat do what shortcuts can't.</p>
+        <p>Every thali that leaves our kitchen carries the same instruction we started with: cook it like it's for family.</p>
+        <div class="divider-row" style="margin:34px 0 0; justify-content:flex-start;">
+          <div class="thali"></div>
+          <div class="line" style="max-width:200px;"></div>
+        </div>
+      </div>
+      <div class="about-art">
+        <img src="https://picsum.photos/seed/patialainterior/700/740" alt="Sample photo placeholder for Patiala House dining room" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.55;">
+        <svg viewBox="0 0 200 200" fill="none" style="position:relative; z-index:1;">
+          <circle cx="100" cy="100" r="94" stroke="#E4B24A" stroke-width="1.5"/>
+          <circle cx="100" cy="100" r="72" stroke="#F3E9D8" stroke-width="1"/>
+          <path d="M100 40 C120 55 130 75 130 95 C130 118 115 135 100 135 C85 135 70 118 70 95 C70 75 80 55 100 40Z" stroke="#F3E9D8" stroke-width="1.5"/>
+          <path d="M60 150 Q100 165 140 150" stroke="#E4B24A" stroke-width="1.5" fill="none"/>
+          <circle cx="70" cy="70" r="3" fill="#E4B24A"/>
+          <circle cx="130" cy="70" r="3" fill="#E4B24A"/>
+          <circle cx="100" cy="55" r="3" fill="#E4B24A"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE DISHES -->
+  <section id="dishes" class="section-dark">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">House Favourites</span>
+        <h2 class="display" style="color:var(--cream);">What the regulars order</h2>
+        <p>Five dishes that built our name — ask any table that's been here twice.</p>
+      </div>
+      <div class="dish-grid">
+
+        <div class="dish-card">
+          <div class="dish-ring"><img src="https://picsum.photos/seed/butterchicken/200/200" alt="Sample photo placeholder for Butter Chicken" loading="lazy"></div>
+          <h3>Butter Chicken</h3>
+          <p>Tandoor-charred chicken, simmered in a tomato-makhani gravy finished with cream.</p>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-ring"><img src="https://picsum.photos/seed/dalmakhani/200/200" alt="Sample photo placeholder for Dal Makhani" loading="lazy"></div>
+          <h3>Dal Makhani</h3>
+          <p>Black lentils, slow-simmered overnight with butter and a whisper of smoke.</p>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-ring"><img src="https://picsum.photos/seed/tangdibiryani/200/200" alt="Sample photo placeholder for Tangdi Biryani" loading="lazy"></div>
+          <h3>Tangdi Biryani</h3>
+          <p>Layered basmati and marinated leg pieces, dum-cooked under a sealed lid.</p>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-ring"><img src="https://picsum.photos/seed/roganjosh/200/200" alt="Sample photo placeholder for Mutton Rogan Josh" loading="lazy"></div>
+          <h3>Mutton Rogan Josh</h3>
+          <p>Kashmiri chillies, yoghurt and slow heat — deep red, deeper flavour.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" style="color:var(--maroon);">The Menu</span>
+        <h2 class="display" style="color:var(--ink);">From the tandoor &amp; the handi</h2>
+        <p style="color:#4a3a33;">A working menu, not the whole book — call ahead for today's specials.</p>
+      </div>
+
+      <div class="menu-tabs" role="tablist">
+        <button class="active" data-tab="starters">Starters</button>
+        <button data-tab="mains">Punjabi Mains</button>
+        <button data-tab="biryani">Biryani &amp; Rice</button>
+        <button data-tab="breads">Tandoor &amp; Breads</button>
+        <button data-tab="sweet">Desserts &amp; Drinks</button>
+      </div>
+
+      <div class="menu-panel active" id="starters">
+        <div class="menu-list">
+          <div class="menu-item"><div><span class="name">Crispy Chilli Baby Corn</span><span class="tag">Indo-Chinese, tossed hot</span></div><span class="price">₹240</span></div>
+          <div class="menu-item"><div><span class="name">Chicken Seekh Kebab</span><span class="tag">Minced, tandoor-grilled</span></div><span class="price">₹320</span></div>
+          <div class="menu-item"><div><span class="name">Tandoori Chicken (Half)</span><span class="tag">Char-grilled, spiced yoghurt</span></div><span class="price">₹340</span></div>
+          <div class="menu-item"><div><span class="name">Paneer Tikka</span><span class="tag">Char-grilled cottage cheese</span></div><span class="price">₹280</span></div>
+          <div class="menu-item"><div><span class="name">Chicken Malai Tikka</span><span class="tag">Cream &amp; cheese marinade</span></div><span class="price">₹330</span></div>
+          <div class="menu-item"><div><span class="name">Mint Chutney &amp; Papad</span><span class="tag">House-made, on the side</span></div><span class="price">₹60</span></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="mains">
+        <div class="menu-list">
+          <div class="menu-item"><div><span class="name">Butter Chicken</span><span class="tag">Signature</span></div><span class="price">₹380</span></div>
+          <div class="menu-item"><div><span class="name">Murg Lababdar</span><span class="tag">Tomato-onion gravy</span></div><span class="price">₹360</span></div>
+          <div class="menu-item"><div><span class="name">Rahara Murg</span><span class="tag">Chana &amp; chicken, dhaba-style</span></div><span class="price">₹370</span></div>
+          <div class="menu-item"><div><span class="name">Nawabi Murg</span><span class="tag">Cashew-cream gravy</span></div><span class="price">₹390</span></div>
+          <div class="menu-item"><div><span class="name">Mutton Kassa</span><span class="tag">Odia-Punjabi slow braise</span></div><span class="price">₹460</span></div>
+          <div class="menu-item"><div><span class="name">Prawn Malai Masala</span><span class="tag">Coconut-cream, large</span></div><span class="price">₹480</span></div>
+          <div class="menu-item"><div><span class="name">Pomfret Butter Masala</span><span class="tag">Whole fish, makhani sauce</span></div><span class="price">₹520</span></div>
+          <div class="menu-item"><div><span class="name">Dal Makhani</span><span class="tag">Signature</span></div><span class="price">₹260</span></div>
+          <div class="menu-item"><div><span class="name">Paneer Butter Masala</span><span class="tag">Cottage cheese, makhani</span></div><span class="price">₹300</span></div>
+          <div class="menu-item"><div><span class="name">Chole Bhature</span><span class="tag">Punjabi classic, 2 pcs</span></div><span class="price">₹220</span></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="biryani">
+        <div class="menu-list">
+          <div class="menu-item"><div><span class="name">Tangdi Biryani</span><span class="tag">Dum-cooked, leg piece</span></div><span class="price">₹340</span></div>
+          <div class="menu-item"><div><span class="name">Mutton Biryani</span><span class="tag">Dum-cooked, basmati</span></div><span class="price">₹420</span></div>
+          <div class="menu-item"><div><span class="name">Veg Dum Biryani</span><span class="tag">Seasonal vegetables</span></div><span class="price">₹260</span></div>
+          <div class="menu-item"><div><span class="name">Jeera Rice</span><span class="tag">Cumin-tempered basmati</span></div><span class="price">₹180</span></div>
+          <div class="menu-item"><div><span class="name">Steamed Rice</span><span class="tag">Plain basmati</span></div><span class="price">₹150</span></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="breads">
+        <div class="menu-list">
+          <div class="menu-item"><div><span class="name">Butter Naan</span></div><span class="price">₹60</span></div>
+          <div class="menu-item"><div><span class="name">Garlic Naan</span></div><span class="price">₹70</span></div>
+          <div class="menu-item"><div><span class="name">Lachha Paratha</span></div><span class="price">₹65</span></div>
+          <div class="menu-item"><div><span class="name">Tandoori Roti</span></div><span class="price">₹35</span></div>
+          <div class="menu-item"><div><span class="name">Missi Roti</span><span class="tag">Gram-flour, spiced</span></div><span class="price">₹55</span></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="sweet">
+        <div class="menu-list">
+          <div class="menu-item"><div><span class="name">Gulab Jamun</span><span class="tag">Warm, 2 pcs</span></div><span class="price">₹110</span></div>
+          <div class="menu-item"><div><span class="name">Sweet Lassi</span><span class="tag">House specialty</span></div><span class="price">₹120</span></div>
+          <div class="menu-item"><div><span class="name">Masala Chaas</span></div><span class="price">₹90</span></div>
+          <div class="menu-item"><div><span class="name">Kulfi Falooda</span></div><span class="price">₹150</span></div>
+        </div>
+      </div>
+
+      <p class="menu-note">Prices are indicative and may vary. Taxes as applicable. Ask your server for today's chef specials.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section-maroon" style="padding-bottom:0; padding-top:90px;">
+    <div class="wrap" style="padding-bottom:70px;">
+      <div class="section-head">
+        <span class="eyebrow" style="color:var(--gold-bright);">Inside the House</span>
+        <h2 class="display" style="color:var(--cream);">A room built for long meals</h2>
+      </div>
+    </div>
+    <div class="gallery">
+      <div class="g"><img src="https://picsum.photos/seed/patialagall1/400/540" alt="Sample photo placeholder — dining area" loading="lazy"></div>
+      <div class="g"><img src="https://picsum.photos/seed/patialagall2/400/540" alt="Sample photo placeholder — tandoor kitchen" loading="lazy"></div>
+      <div class="g"><img src="https://picsum.photos/seed/patialagall3/400/540" alt="Sample photo placeholder — table setting" loading="lazy"></div>
+      <div class="g"><img src="https://picsum.photos/seed/patialagall4/400/540" alt="Sample photo placeholder — food plating" loading="lazy"></div>
+      <div class="g"><img src="https://picsum.photos/seed/patialagall5/400/540" alt="Sample photo placeholder — outdoor seating" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" style="color:var(--maroon);">Word on KIIT Road</span>
+        <h2 class="display" style="color:var(--ink);">What guests are saying</h2>
+      </div>
+      <div class="quote-grid">
+        <div class="quote-card">
+          <p>"Amazing food and ambience — best place for North Indian food in Bhubaneswar, in my opinion. The chicken was juicy and well cooked."</p>
+          <div class="who">Google Review</div>
+        </div>
+        <div class="quote-card">
+          <p>"A vibrant, culturally rich spot for Punjabi food. Try the tangdi biryani and the crispy chilli baby corn — and don't skip the lassi."</p>
+          <div class="who">Wanderlog Review</div>
+        </div>
+        <div class="quote-card">
+          <p>"Warm and welcoming ambience, polite staff, and Punjabi dishes that tasted genuinely authentic and freshly made."</p>
+          <div class="who">Restaurant Guru Review</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="truck-strip dark"></div>
+
+  <!-- BOOK A TABLE -->
+  <section id="book" class="section-maroon">
+    <div class="wrap book-grid">
+      <div class="book-copy">
+        <span class="eyebrow">Reservations</span>
+        <h2 class="display">Book your table</h2>
+        <p>Tell us who's coming and when — we'll confirm by phone or WhatsApp. For same-day bookings within the hour, calling or messaging us directly is fastest.</p>
+        <div class="book-alt">
+          Prefer to talk it through? <a href="https://wa.me/919090880099" target="_blank" rel="noopener">Message us on WhatsApp</a> or call <a href="tel:+919090880099">+91 90908 80099</a>.
+        </div>
+      </div>
+
+      <form class="book-form" id="bookingForm" novalidate>
+        <div class="field">
+          <label for="bf-name">Customer Name</label>
+          <input type="text" id="bf-name" name="name" placeholder="e.g. Ananya Patnaik" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="bf-phone">Phone Number</label>
+          <input type="tel" id="bf-phone" name="phone" placeholder="e.g. 98765 43210" required autocomplete="tel" pattern="[0-9+\-\s]{7,15}">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bf-date">Booking Date</label>
+            <input type="date" id="bf-date" name="date" required>
+          </div>
+          <div class="field">
+            <label for="bf-time">Booking Time</label>
+            <input type="time" id="bf-time" name="time" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bf-guests">Number of Guests</label>
+          <input type="number" id="bf-guests" name="guests" min="1" max="30" placeholder="e.g. 4" required>
+        </div>
+        <button type="submit" class="btn btn-gold">Send Booking Request</button>
+        <div class="form-status" id="formStatus"></div>
+      </form>
+    </div>
+  </section>
+
+  <div class="truck-strip"></div>
+
+  <!-- VISIT / CONTACT -->
+  <section id="visit" class="section-dark">
+    <div class="wrap visit-grid">
+      <div>
+        <span class="eyebrow">Visit Us</span>
+        <h2 class="display" style="color:var(--cream); font-size:2.3rem; margin:14px 0 34px;">Find your table</h2>
+
+        <div class="info-block">
+          <span class="eyebrow">Address</span>
+          <div class="val">432/1896, KIIT Road, Patia,<br>Bhubaneswar, Odisha 751024</div>
+        </div>
+        <div class="info-block">
+          <span class="eyebrow">Phone</span>
+          <div class="val"><a href="tel:+919090880099">+91 90908 80099</a></div>
+        </div>
+        <div class="info-block">
+          <span class="eyebrow">Email</span>
+          <div class="val"><a href="mailto:housepatiala8@gmail.com">housepatiala8@gmail.com</a></div>
+        </div>
+        <div class="info-block">
+          <span class="eyebrow">Hours</span>
+          <table class="hours-table">
+            <tr><td>Monday – Sunday</td><td>8:30 AM – 10:30 PM</td></tr>
+          </table>
+        </div>
+        <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=Patiala+House+KIIT+Road+Patia+Bhubaneswar" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+      <a class="map-frame" href="https://www.google.com/maps/search/?api=1&query=Patiala+House+KIIT+Road+Patia+Bhubaneswar" target="_blank" rel="noopener" style="text-decoration:none;" aria-label="Open Patiala House location in Google Maps">
+        <div class="map-road" style="left:0; right:0; top:38%; height:2px;"></div>
+        <div class="map-road" style="left:0; right:0; top:68%; height:2px;"></div>
+        <div class="map-road" style="top:0; bottom:0; left:30%; width:2px;"></div>
+        <div class="map-road" style="top:0; bottom:0; left:72%; width:2px;"></div>
+        <div class="map-card">
+          <svg class="map-pin" viewBox="0 0 52 52" fill="none">
+            <path d="M26 4C16.6 4 9 11.6 9 21c0 13 17 27 17 27s17-14 17-27c0-9.4-7.6-17-17-17Z" fill="#7A1F2B" stroke="#C9932B" stroke-width="1.5"/>
+            <circle cx="26" cy="21" r="7" fill="#F3E9D8"/>
+          </svg>
+          <h3 style="color:var(--maroon); font-size:1.4rem; margin-bottom:12px;">Patiala House</h3>
+          <div class="addr">432/1896, KIIT Road, Patia,<br>Bhubaneswar, Odisha 751024</div>
+          <span class="btn btn-outline-dark">Open in Google Maps</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<a class="wa-float" href="https://wa.me/919090880099?text=Hi%20Patiala%20House%2C%20I%27d%20like%20to%20ask%20about%20a%20table." target="_blank" rel="noopener" aria-label="Chat with Patiala House on WhatsApp">
+  <span class="wa-tooltip">Chat on WhatsApp</span>
+  <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M16 3C9.373 3 4 8.373 4 15c0 2.34.64 4.53 1.75 6.41L4 29l7.79-1.71A11.93 11.93 0 0 0 16 27c6.627 0 12-5.373 12-12S22.627 3 16 3Z" fill="#fff"/>
+    <path d="M16 4.6C10.26 4.6 5.6 9.26 5.6 15c0 2.02.58 3.9 1.58 5.49l.24.38-1.02 3.73 3.83-1 .37.22A10.36 10.36 0 0 0 16 25.4c5.74 0 10.4-4.66 10.4-10.4S21.74 4.6 16 4.6Z" fill="#25D366"/>
+    <path d="M12.2 9.9c-.24-.53-.5-.54-.73-.55h-.62c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.7 0 1.6 1.17 3.14 1.33 3.36.16.22 2.27 3.63 5.6 4.95 2.77 1.1 3.33.88 3.93.83.6-.06 1.94-.79 2.21-1.55.27-.76.27-1.42.19-1.55-.08-.13-.3-.22-.62-.38-.32-.16-1.94-.96-2.24-1.07-.3-.11-.52-.16-.73.16-.22.32-.84 1.06-1.03 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.6-1.6-.96-.86-1.6-1.92-1.79-2.24-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.7-1.76-.99-2.4Z" fill="#fff"/>
+  </svg>
+</a>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">
+      <div class="thali" style="width:30px;height:30px;"></div>
+      <span class="display">Patiala House</span>
+    </div>
+    <p style="max-width:420px; opacity:0.75;">Punjabi, North Indian &amp; Mughlai dining on KIIT Road, Patia — Bhubaneswar.</p>
+    <div class="foot-row">
+      <span>© 2026 Patiala House. All rights reserved.</span>
+      <div class="foot-links">
+        <a href="tel:+919090880099">Call</a>
+        <a href="mailto:housepatiala8@gmail.com">Email</a>
+        <a href="https://www.facebook.com/patialahouse4/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Menu tabs
+  const tabs = document.querySelectorAll('.menu-tabs button');
+  const panels = document.querySelectorAll('.menu-panel');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Booking form -> emails the restaurant mailbox
+  const RESTAURANT_EMAIL = 'housepatiala8@gmail.com';
+  const bookingForm = document.getElementById('bookingForm');
+  const formStatus = document.getElementById('formStatus');
+
+  bookingForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    if (!bookingForm.checkValidity()) {
+      bookingForm.reportValidity();
+      return;
+    }
+
+    const name = document.getElementById('bf-name').value.trim();
+    const phone = document.getElementById('bf-phone').value.trim();
+    const date = document.getElementById('bf-date').value;
+    const time = document.getElementById('bf-time').value;
+    const guests = document.getElementById('bf-guests').value;
+
+    const dateReadable = date
+      ? new Date(date + 'T00:00:00').toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' })
+      : '';
+
+    const subject = `Table Booking Request — ${name} — ${dateReadable} ${time}`;
+    const body =
+`New table booking request from the website:
+
+Customer Name: ${name}
+Phone Number: ${phone}
+Booking Date: ${dateReadable}
+Booking Time: ${time}
+Number of Guests: ${guests}
+
+Please confirm this booking with the customer by phone or WhatsApp.`;
+
+    const mailtoLink = `mailto:${RESTAURANT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    // Opens the user's email app with a pre-filled message to the restaurant.
+    window.location.href = mailtoLink;
+
+    formStatus.textContent = 'Opening your email app to send this booking to Patiala House. If nothing opens, please call or WhatsApp us instead.';
+    formStatus.className = 'form-status show ok';
+    bookingForm.reset();
+  });
+
+  // Mobile nav toggle -> simple scroll-to fallback (keeps single-file, no extra menu markup needed on desktop-first brief)
+  const navToggle = document.querySelector('.navToggle');
+  const navlinks = document.querySelector('.navlinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navlinks.style.display === 'flex';
+    navlinks.style.cssText = isOpen
+      ? 'display:none;'
+      : 'display:flex; position:fixed; top:76px; left:0; right:0; background:#1F1512; flex-direction:column; padding:24px 28px; gap:20px; border-bottom:1px solid rgba(201,147,43,0.25);';
+  });
+</script>
+
+</body>
+</html>

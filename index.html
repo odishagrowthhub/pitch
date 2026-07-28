@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Patiala House — Punjabi &amp; Mughlai Dining, Patia, Bhubaneswar</title>
-<meta name="description" content="Patiala House — authentic Punjabi, North Indian &amp; Mughlai dining in Patia, Bhubaneswar. Butter chicken, tandoori, biryani, lassi and more.">
+<title>Kake Da Minar — Punjabi &amp; Hyderabadi Biryani, Bhubaneswar</title>
+<meta name="description" content="Kake Da Minar — rich Punjabi gravies and Hyderabadi biryani in Bhubaneswar. Two outlets: Chandrasekharpur &amp; Pahal. Butter chicken, Murgh Patiala, biryani and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -412,17 +412,18 @@
     font-weight:600; letter-spacing:0.04em; text-transform:uppercase;
     color:var(--maroon); margin-bottom:8px;
   }
-  .field input{
+  .field input, .field select{
     width:100%; padding:13px 14px;
     font-family:'Mukta', sans-serif; font-size:1rem;
     border:1.5px solid rgba(122,31,43,0.25); border-radius:2px;
     background:#fff; color:var(--ink);
     transition:border-color .2s ease;
   }
-  .field input:focus{
+  .field select{ cursor:pointer; }
+  .field input:focus, .field select:focus{
     outline:none; border-color:var(--maroon);
   }
-  .field input:focus-visible{
+  .field input:focus-visible, .field select:focus-visible{
     outline:3px solid var(--gold-bright); outline-offset:2px;
   }
   .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
@@ -458,6 +459,35 @@
   }
   .wa-float:hover .wa-tooltip{ opacity:1; }
 
+  .outlets-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:32px;
+  }
+  .outlet-card{
+    background:rgba(243,233,216,0.04);
+    border:1px solid rgba(201,147,43,0.25);
+    border-radius:4px;
+    padding:34px 30px;
+  }
+  .outlet-card h3{ color:var(--gold-bright); font-size:1.5rem; margin-bottom:22px; }
+  .outlet-card .info-block{ margin-bottom:24px; }
+  .outlet-card .info-block:last-of-type{ margin-bottom:28px; }
+  .outlet-map{
+    display:block; text-decoration:none;
+    border-radius:4px; overflow:hidden;
+    position:relative; min-height:180px;
+    background:
+      repeating-linear-gradient(0deg, rgba(122,31,43,0.06) 0, rgba(122,31,43,0.06) 1px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(90deg, rgba(122,31,43,0.06) 0, rgba(122,31,43,0.06) 1px, transparent 1px, transparent 40px),
+      #EEDFC4;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:24px;
+  }
+  .outlet-map .map-pin{ width:36px; height:36px; margin:0 auto 10px; }
+
+  @media (max-width: 900px){
+    .outlets-grid{ grid-template-columns:1fr; }
+  }
+
   @media (max-width: 900px){
     .navlinks{ display:none; }
     .navToggle{ display:block; }
@@ -485,8 +515,8 @@
     <a class="brand" href="#top">
       <div class="thali" style="width:34px;height:34px;"></div>
       <div>
-        <span class="display">Patiala House</span>
-        <small>Patia · Bhubaneswar</small>
+        <span class="display">Kake Da Minar</span>
+        <small>Chandrasekharpur · Pahal</small>
       </div>
     </a>
     <div class="navlinks">
@@ -517,17 +547,17 @@
     </div>
     <div class="wrap">
       <div class="hero-inner">
-        <span class="eyebrow">Punjabi · North Indian · Mughlai</span>
-        <h1>Patiala <span>House</span></h1>
-        <p class="lede">A dhaba-hearted dining room on KIIT Road — slow-cooked dal makhani, char-licked tandoori and biryani worth the wait, served the way Patiala taught us: generous, and without apology.</p>
+        <span class="eyebrow">Punjabi · Mughlai · Hyderabadi Biryani</span>
+        <h1>Kake Da <span>Minar</span></h1>
+        <p class="lede">Rich Punjabi gravies and slow dum-cooked Hyderabadi biryani, served across two Bhubaneswar addresses — Chandrasekharpur and Pahal. Generous portions, earthy desi ambience, no shortcuts.</p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="#menu">View the Menu</a>
-          <a class="btn btn-outline" href="tel:+919090880099">+91 90908 80099</a>
+          <a class="btn btn-outline" href="#book">Book a Table</a>
         </div>
         <div class="hero-meta">
-          <div class="stat"><b>4.1★</b><span>Google Rating</span></div>
-          <div class="stat"><b>8:30–22:30</b><span>Open Daily</span></div>
-          <div class="stat"><b>Dine-in · Outdoor</b><span>Seating</span></div>
+          <div class="stat"><b>4.4★</b><span>Guest Rating</span></div>
+          <div class="stat"><b>12 PM–11 PM</b><span>Open Daily</span></div>
+          <div class="stat"><b>2 Outlets</b><span>Chandrasekharpur · Pahal</span></div>
         </div>
       </div>
     </div>
@@ -540,10 +570,10 @@
     <div class="wrap about-grid">
       <div class="about-copy">
         <span class="eyebrow">Our Story</span>
-        <h2 class="display" style="color:var(--maroon); font-size:2.4rem; margin-bottom:22px;">A taste of Patiala, plated in Patia</h2>
-        <p>Patiala House opened its doors on KIIT Road with one idea: bring the unhurried, generous cooking of Punjab to Bhubaneswar, without cutting corners on the ghee, the marination time, or the char.</p>
-        <p>The dining room is built around traditional Punjabi decor and warm, low light — the kind of place families settle into for a long lunch and friends return to after a late shift. Our kitchen leans on tandoor and handi, letting slow heat do what shortcuts can't.</p>
-        <p>Every thali that leaves our kitchen carries the same instruction we started with: cook it like it's for family.</p>
+        <h2 class="display" style="color:var(--maroon); font-size:2.4rem; margin-bottom:22px;">A Bhubaneswar landmark, two doors deep</h2>
+        <p>Kake Da Minar has been serving rich Punjabi flavours and Hyderabadi-style biryani in Bhubaneswar for decades — now spread across two addresses, Chandrasekharpur and Pahal, so more of the city can pull up a chair.</p>
+        <p>The dining rooms carry an earthy, desi charm — the kind of place families settle into for a long lunch and friends return to after a late shift. Our kitchen leans on tandoor, handi and dum, letting slow heat do what shortcuts can't.</p>
+        <p>Every plate that leaves our kitchen carries the same instruction we started with: cook it like it's for family.</p>
         <div class="divider-row" style="margin:34px 0 0; justify-content:flex-start;">
           <div class="thali"></div>
           <div class="line" style="max-width:200px;"></div>
@@ -570,32 +600,32 @@
       <div class="section-head">
         <span class="eyebrow">House Favourites</span>
         <h2 class="display" style="color:var(--cream);">What the regulars order</h2>
-        <p>Five dishes that built our name — ask any table that's been here twice.</p>
+        <p>The dishes that built our name across both outlets — ask any table that's been here twice.</p>
       </div>
       <div class="dish-grid">
 
         <div class="dish-card">
-          <div class="dish-ring"><img src="https://images.unsplash.com/photo-1742599361498-79824d24e355?w=300&h=300&auto=format&fit=crop&q=80" alt="Butter chicken curry" loading="lazy"></div>
-          <h3>Butter Chicken</h3>
-          <p>Tandoor-charred chicken, simmered in a tomato-makhani gravy finished with cream.</p>
+          <div class="dish-ring"><img src="https://images.unsplash.com/photo-1742599361498-79824d24e355?w=300&h=300&auto=format&fit=crop&q=80" alt="Murgh Patiala, a creamy chicken curry" loading="lazy"></div>
+          <h3>Murgh Patiala</h3>
+          <p>Our signature — juicy chicken and rolled omelette pieces in a royal, creamy gravy.</p>
         </div>
 
         <div class="dish-card">
-          <div class="dish-ring"><img src="https://images.unsplash.com/photo-1512010151537-2cf5c638ad51?w=300&h=300&auto=format&fit=crop&q=80" alt="Dal makhani, a black lentil curry" loading="lazy"></div>
-          <h3>Dal Makhani</h3>
-          <p>Black lentils, slow-simmered overnight with butter and a whisper of smoke.</p>
+          <div class="dish-ring"><img src="https://images.unsplash.com/photo-1512010151537-2cf5c638ad51?w=300&h=300&auto=format&fit=crop&q=80" alt="Egg black dal tadka" loading="lazy"></div>
+          <h3>Egg Black Dal Tadka</h3>
+          <p>Black lentils slow-simmered with butter, finished with boiled egg for a heartier bite.</p>
         </div>
 
         <div class="dish-card">
-          <div class="dish-ring"><img src="https://images.unsplash.com/photo-1782541370275-6761522e39d1?w=300&h=300&auto=format&fit=crop&q=80" alt="Chicken biryani served with lemon" loading="lazy"></div>
-          <h3>Tangdi Biryani</h3>
-          <p>Layered basmati and marinated leg pieces, dum-cooked under a sealed lid.</p>
+          <div class="dish-ring"><img src="https://images.unsplash.com/photo-1782541370275-6761522e39d1?w=300&h=300&auto=format&fit=crop&q=80" alt="Hyderabadi style biryani served with lemon" loading="lazy"></div>
+          <h3>Hyderabadi Biryani</h3>
+          <p>Layered basmati and marinated meat, dum-cooked under a sealed lid — a house legacy.</p>
         </div>
 
         <div class="dish-card">
-          <div class="dish-ring"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=300&h=300&auto=format&fit=crop&q=80" alt="Meat curry with sauce, roti on the side" loading="lazy"></div>
-          <h3>Mutton Rogan Josh</h3>
-          <p>Kashmiri chillies, yoghurt and slow heat — deep red, deeper flavour.</p>
+          <div class="dish-ring"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=300&h=300&auto=format&fit=crop&q=80" alt="Mutton rara curry with sauce" loading="lazy"></div>
+          <h3>Mutton Rara</h3>
+          <p>Bone-in mutton in a robust, earthy Punjabi rara gravy — deep red, deeper flavour.</p>
         </div>
 
       </div>
@@ -608,7 +638,7 @@
       <div class="section-head">
         <span class="eyebrow" style="color:var(--maroon);">The Menu</span>
         <h2 class="display" style="color:var(--ink);">From the tandoor &amp; the handi</h2>
-        <p style="color:#4a3a33;">A working menu, not the whole book — call ahead for today's specials.</p>
+        <p style="color:#4a3a33;">A working menu, not the whole book — prices vary slightly by outlet, so please check with your server.</p>
       </div>
 
       <div class="menu-tabs" role="tablist">
@@ -621,60 +651,61 @@
 
       <div class="menu-panel active" id="starters">
         <div class="menu-list">
-          <div class="menu-item"><div><span class="name">Crispy Chilli Baby Corn</span><span class="tag">Indo-Chinese, tossed hot</span></div><span class="price">₹240</span></div>
-          <div class="menu-item"><div><span class="name">Chicken Seekh Kebab</span><span class="tag">Minced, tandoor-grilled</span></div><span class="price">₹320</span></div>
-          <div class="menu-item"><div><span class="name">Tandoori Chicken (Half)</span><span class="tag">Char-grilled, spiced yoghurt</span></div><span class="price">₹340</span></div>
-          <div class="menu-item"><div><span class="name">Paneer Tikka</span><span class="tag">Char-grilled cottage cheese</span></div><span class="price">₹280</span></div>
-          <div class="menu-item"><div><span class="name">Chicken Malai Tikka</span><span class="tag">Cream &amp; cheese marinade</span></div><span class="price">₹330</span></div>
-          <div class="menu-item"><div><span class="name">Mint Chutney &amp; Papad</span><span class="tag">House-made, on the side</span></div><span class="price">₹60</span></div>
+          <div class="menu-item"><div><span class="name">Stuffed Cheese Tangdi</span><span class="tag">Chicken drumstick, cheese-stuffed</span></div></div>
+          <div class="menu-item"><div><span class="name">Achari Chicken Kebab</span><span class="tag">Pickle-spiced, tandoor-grilled</span></div></div>
+          <div class="menu-item"><div><span class="name">Tandoori Chicken (Half)</span><span class="tag">Char-grilled, spiced yoghurt</span></div></div>
+          <div class="menu-item"><div><span class="name">Paneer Tikka</span><span class="tag">Char-grilled cottage cheese</span></div></div>
+          <div class="menu-item"><div><span class="name">Chicken Malai Tikka</span><span class="tag">Cream &amp; cheese marinade</span></div></div>
+          <div class="menu-item"><div><span class="name">Mint Chutney &amp; Papad</span><span class="tag">House-made, on the side</span></div></div>
         </div>
       </div>
 
       <div class="menu-panel" id="mains">
         <div class="menu-list">
-          <div class="menu-item"><div><span class="name">Butter Chicken</span><span class="tag">Signature</span></div><span class="price">₹380</span></div>
-          <div class="menu-item"><div><span class="name">Murg Lababdar</span><span class="tag">Tomato-onion gravy</span></div><span class="price">₹360</span></div>
-          <div class="menu-item"><div><span class="name">Rahara Murg</span><span class="tag">Chana &amp; chicken, dhaba-style</span></div><span class="price">₹370</span></div>
-          <div class="menu-item"><div><span class="name">Nawabi Murg</span><span class="tag">Cashew-cream gravy</span></div><span class="price">₹390</span></div>
-          <div class="menu-item"><div><span class="name">Mutton Kassa</span><span class="tag">Odia-Punjabi slow braise</span></div><span class="price">₹460</span></div>
-          <div class="menu-item"><div><span class="name">Prawn Malai Masala</span><span class="tag">Coconut-cream, large</span></div><span class="price">₹480</span></div>
-          <div class="menu-item"><div><span class="name">Pomfret Butter Masala</span><span class="tag">Whole fish, makhani sauce</span></div><span class="price">₹520</span></div>
-          <div class="menu-item"><div><span class="name">Dal Makhani</span><span class="tag">Signature</span></div><span class="price">₹260</span></div>
-          <div class="menu-item"><div><span class="name">Paneer Butter Masala</span><span class="tag">Cottage cheese, makhani</span></div><span class="price">₹300</span></div>
-          <div class="menu-item"><div><span class="name">Chole Bhature</span><span class="tag">Punjabi classic, 2 pcs</span></div><span class="price">₹220</span></div>
+          <div class="menu-item"><div><span class="name">Murgh Patiala</span><span class="tag">Signature — rolled omelette in creamy gravy</span></div></div>
+          <div class="menu-item"><div><span class="name">Butter Chicken</span><span class="tag">Classic makhani gravy</span></div></div>
+          <div class="menu-item"><div><span class="name">Mutton Rara</span><span class="tag">Bone-in, robust Punjabi gravy</span></div></div>
+          <div class="menu-item"><div><span class="name">Rahara Murg</span><span class="tag">Chana &amp; chicken, dhaba-style</span></div></div>
+          <div class="menu-item"><div><span class="name">Nawabi Murg</span><span class="tag">Cashew-cream gravy</span></div></div>
+          <div class="menu-item"><div><span class="name">Egg Black Dal Tadka</span><span class="tag">Signature — dal with boiled egg</span></div></div>
+          <div class="menu-item"><div><span class="name">Dal Makhani</span><span class="tag">Slow-simmered, buttery</span></div></div>
+          <div class="menu-item"><div><span class="name">Paneer Butter Masala</span><span class="tag">Cottage cheese, makhani</span></div></div>
+          <div class="menu-item"><div><span class="name">Kadhai Paneer</span><span class="tag">Onion-capsicum masala</span></div></div>
+          <div class="menu-item"><div><span class="name">Pindi Chole</span><span class="tag">Tangy, dark-spiced chickpeas</span></div></div>
         </div>
       </div>
 
       <div class="menu-panel" id="biryani">
         <div class="menu-list">
-          <div class="menu-item"><div><span class="name">Tangdi Biryani</span><span class="tag">Dum-cooked, leg piece</span></div><span class="price">₹340</span></div>
-          <div class="menu-item"><div><span class="name">Mutton Biryani</span><span class="tag">Dum-cooked, basmati</span></div><span class="price">₹420</span></div>
-          <div class="menu-item"><div><span class="name">Veg Dum Biryani</span><span class="tag">Seasonal vegetables</span></div><span class="price">₹260</span></div>
-          <div class="menu-item"><div><span class="name">Jeera Rice</span><span class="tag">Cumin-tempered basmati</span></div><span class="price">₹180</span></div>
-          <div class="menu-item"><div><span class="name">Steamed Rice</span><span class="tag">Plain basmati</span></div><span class="price">₹150</span></div>
+          <div class="menu-item"><div><span class="name">Hyderabadi Chicken Biryani</span><span class="tag">Dum-cooked, house legacy</span></div></div>
+          <div class="menu-item"><div><span class="name">Mutton Biryani</span><span class="tag">Dum-cooked, basmati</span></div></div>
+          <div class="menu-item"><div><span class="name">Veg Dum Biryani</span><span class="tag">Seasonal vegetables</span></div></div>
+          <div class="menu-item"><div><span class="name">Jeera Rice</span><span class="tag">Cumin-tempered basmati</span></div></div>
+          <div class="menu-item"><div><span class="name">Steamed Rice</span><span class="tag">Plain basmati</span></div></div>
         </div>
       </div>
 
       <div class="menu-panel" id="breads">
         <div class="menu-list">
-          <div class="menu-item"><div><span class="name">Butter Naan</span></div><span class="price">₹60</span></div>
-          <div class="menu-item"><div><span class="name">Garlic Naan</span></div><span class="price">₹70</span></div>
-          <div class="menu-item"><div><span class="name">Lachha Paratha</span></div><span class="price">₹65</span></div>
-          <div class="menu-item"><div><span class="name">Tandoori Roti</span></div><span class="price">₹35</span></div>
-          <div class="menu-item"><div><span class="name">Missi Roti</span><span class="tag">Gram-flour, spiced</span></div><span class="price">₹55</span></div>
+          <div class="menu-item"><div><span class="name">Butter Naan</span></div></div>
+          <div class="menu-item"><div><span class="name">Garlic Naan</span></div></div>
+          <div class="menu-item"><div><span class="name">Masala Kulcha</span><span class="tag">Stuffed, spiced</span></div></div>
+          <div class="menu-item"><div><span class="name">Lachha Paratha</span></div></div>
+          <div class="menu-item"><div><span class="name">Tandoori Roti</span></div></div>
         </div>
       </div>
 
       <div class="menu-panel" id="sweet">
         <div class="menu-list">
-          <div class="menu-item"><div><span class="name">Gulab Jamun</span><span class="tag">Warm, 2 pcs</span></div><span class="price">₹110</span></div>
-          <div class="menu-item"><div><span class="name">Sweet Lassi</span><span class="tag">House specialty</span></div><span class="price">₹120</span></div>
-          <div class="menu-item"><div><span class="name">Masala Chaas</span></div><span class="price">₹90</span></div>
-          <div class="menu-item"><div><span class="name">Kulfi Falooda</span></div><span class="price">₹150</span></div>
+          <div class="menu-item"><div><span class="name">Phirni</span><span class="tag">Rose-scented rice pudding</span></div></div>
+          <div class="menu-item"><div><span class="name">Gulab Jamun</span><span class="tag">Warm, syrup-soaked</span></div></div>
+          <div class="menu-item"><div><span class="name">Sweet Lassi</span><span class="tag">House specialty</span></div></div>
+          <div class="menu-item"><div><span class="name">Aam Panna</span><span class="tag">Raw mango cooler</span></div></div>
+          <div class="menu-item"><div><span class="name">Kulfi Falooda</span></div></div>
         </div>
       </div>
 
-      <p class="menu-note">Prices are indicative and may vary. Taxes as applicable. Ask your server for today's chef specials.</p>
+      <p class="menu-note">Menu items shown here; exact pricing may vary slightly between our Chandrasekharpur and Pahal outlets. Ask your server for today's chef specials.</p>
     </div>
   </section>
 
@@ -699,21 +730,21 @@
   <section id="reviews">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow" style="color:var(--maroon);">Word on KIIT Road</span>
+        <span class="eyebrow" style="color:var(--maroon);">Word Around Bhubaneswar</span>
         <h2 class="display" style="color:var(--ink);">What guests are saying</h2>
       </div>
       <div class="quote-grid">
         <div class="quote-card">
-          <p>"Amazing food and ambience — best place for North Indian food in Bhubaneswar, in my opinion. The chicken was juicy and well cooked."</p>
-          <div class="who">Google Review</div>
+          <p>Reviewers keep coming back to the earthy, authentic Punjabi flavours and how satisfying the portions are — the Mutton Rara comes up again and again.</p>
+          <div class="who">Guest Review Summary</div>
         </div>
         <div class="quote-card">
-          <p>"A vibrant, culturally rich spot for Punjabi food. Try the tangdi biryani and the crispy chilli baby corn — and don't skip the lassi."</p>
-          <div class="who">Wanderlog Review</div>
+          <p>The Murgh Patiala is consistently called out as the dish worth ordering first — a rich, creamy gravy that lives up to the name.</p>
+          <div class="who">Guest Review Summary</div>
         </div>
         <div class="quote-card">
-          <p>"Warm and welcoming ambience, polite staff, and Punjabi dishes that tasted genuinely authentic and freshly made."</p>
-          <div class="who">Restaurant Guru Review</div>
+          <p>Diners describe a warm, desi ambience and friendly staff, with the biryani and butter chicken among the most repeated recommendations.</p>
+          <div class="who">Guest Review Summary</div>
         </div>
       </div>
     </div>
@@ -727,13 +758,21 @@
       <div class="book-copy">
         <span class="eyebrow">Reservations</span>
         <h2 class="display">Book your table</h2>
-        <p>Tell us who's coming and when — we'll confirm by phone or WhatsApp. For same-day bookings within the hour, calling or messaging us directly is fastest.</p>
+        <p>Tell us which outlet, who's coming, and when — we'll confirm by phone or WhatsApp. For same-day bookings within the hour, calling or messaging us directly is fastest.</p>
         <div class="book-alt">
-          Prefer to talk it through? <a href="https://wa.me/919090880099" target="_blank" rel="noopener">Message us on WhatsApp</a> or call <a href="tel:+919090880099">+91 90908 80099</a>.
+          Prefer to talk it through? <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">Message us on WhatsApp</a> or call <a href="tel:+91XXXXXXXXXX">+91-XXXXXXXXXX</a>.
         </div>
       </div>
 
       <form class="book-form" id="bookingForm" novalidate>
+        <div class="field">
+          <label for="bf-outlet">Select Outlet</label>
+          <select id="bf-outlet" name="outlet" required>
+            <option value="" disabled selected>Choose an outlet</option>
+            <option value="Chandrasekharpur">Chandrasekharpur</option>
+            <option value="Pahal">Pahal</option>
+          </select>
+        </div>
         <div class="field">
           <label for="bf-name">Customer Name</label>
           <input type="text" id="bf-name" name="name" placeholder="e.g. Ananya Patnaik" required autocomplete="name">
@@ -766,52 +805,76 @@
 
   <!-- VISIT / CONTACT -->
   <section id="visit" class="section-dark">
-    <div class="wrap visit-grid">
-      <div>
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:56px;">
         <span class="eyebrow">Visit Us</span>
-        <h2 class="display" style="color:var(--cream); font-size:2.3rem; margin:14px 0 34px;">Find your table</h2>
-
-        <div class="info-block">
-          <span class="eyebrow">Address</span>
-          <div class="val">432/1896, KIIT Road, Patia,<br>Bhubaneswar, Odisha 751024</div>
-        </div>
-        <div class="info-block">
-          <span class="eyebrow">Phone</span>
-          <div class="val"><a href="tel:+919090880099">+91 90908 80099</a></div>
-        </div>
-        <div class="info-block">
-          <span class="eyebrow">Email</span>
-          <div class="val"><a href="mailto:housepatiala8@gmail.com">housepatiala8@gmail.com</a></div>
-        </div>
-        <div class="info-block">
-          <span class="eyebrow">Hours</span>
-          <table class="hours-table">
-            <tr><td>Monday – Sunday</td><td>8:30 AM – 10:30 PM</td></tr>
-          </table>
-        </div>
-        <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=Patiala+House+KIIT+Road+Patia+Bhubaneswar" target="_blank" rel="noopener">Get Directions</a>
+        <h2 class="display" style="color:var(--cream); font-size:2.3rem;">Find your table</h2>
+        <p>Two outlets across Bhubaneswar — pick whichever's closer.</p>
       </div>
-      <a class="map-frame" href="https://www.google.com/maps/search/?api=1&query=Patiala+House+KIIT+Road+Patia+Bhubaneswar" target="_blank" rel="noopener" style="text-decoration:none;" aria-label="Open Patiala House location in Google Maps">
-        <div class="map-road" style="left:0; right:0; top:38%; height:2px;"></div>
-        <div class="map-road" style="left:0; right:0; top:68%; height:2px;"></div>
-        <div class="map-road" style="top:0; bottom:0; left:30%; width:2px;"></div>
-        <div class="map-road" style="top:0; bottom:0; left:72%; width:2px;"></div>
-        <div class="map-card">
-          <svg class="map-pin" viewBox="0 0 52 52" fill="none">
-            <path d="M26 4C16.6 4 9 11.6 9 21c0 13 17 27 17 27s17-14 17-27c0-9.4-7.6-17-17-17Z" fill="#7A1F2B" stroke="#C9932B" stroke-width="1.5"/>
-            <circle cx="26" cy="21" r="7" fill="#F3E9D8"/>
-          </svg>
-          <h3 style="color:var(--maroon); font-size:1.4rem; margin-bottom:12px;">Patiala House</h3>
-          <div class="addr">432/1896, KIIT Road, Patia,<br>Bhubaneswar, Odisha 751024</div>
-          <span class="btn btn-outline-dark">Open in Google Maps</span>
+
+      <div class="outlets-grid">
+
+        <div class="outlet-card">
+          <h3>Chandrasekharpur</h3>
+          <div class="info-block">
+            <span class="eyebrow">Address</span>
+            <div class="val">139, Niladri Vihar Road, District Center,<br>Chandrasekharpur, Bhubaneswar, Odisha 751016</div>
+          </div>
+          <div class="info-block">
+            <span class="eyebrow">Phone</span>
+            <div class="val"><a href="tel:+91XXXXXXXXXX">+91-XXXXXXXXXX</a></div>
+          </div>
+          <div class="info-block">
+            <span class="eyebrow">Hours</span>
+            <table class="hours-table">
+              <tr><td>Monday – Sunday</td><td>12:00 PM – 11:00 PM</td></tr>
+            </table>
+          </div>
+          <a class="outlet-map" href="https://www.google.com/maps/search/?api=1&query=Kake+Da+Minar+Niladri+Vihar+Road+Chandrasekharpur+Bhubaneswar" target="_blank" rel="noopener" aria-label="Open Chandrasekharpur outlet in Google Maps">
+            <div>
+              <svg class="map-pin" viewBox="0 0 52 52" fill="none">
+                <path d="M26 4C16.6 4 9 11.6 9 21c0 13 17 27 17 27s17-14 17-27c0-9.4-7.6-17-17-17Z" fill="#7A1F2B" stroke="#C9932B" stroke-width="1.5"/>
+                <circle cx="26" cy="21" r="7" fill="#F3E9D8"/>
+              </svg>
+              <span class="btn btn-outline-dark">Get Directions</span>
+            </div>
+          </a>
         </div>
-      </a>
+
+        <div class="outlet-card">
+          <h3>Pahal</h3>
+          <div class="info-block">
+            <span class="eyebrow">Address</span>
+            <div class="val">NH-16, Opposite Pahala Police Station,<br>Bhubaneswar, Odisha 751024</div>
+          </div>
+          <div class="info-block">
+            <span class="eyebrow">Phone</span>
+            <div class="val"><a href="tel:+91XXXXXXXXXX">+91-XXXXXXXXXX</a></div>
+          </div>
+          <div class="info-block">
+            <span class="eyebrow">Hours</span>
+            <table class="hours-table">
+              <tr><td>Monday – Sunday</td><td>12:00 PM – 11:00 PM</td></tr>
+            </table>
+          </div>
+          <a class="outlet-map" href="https://www.google.com/maps/search/?api=1&query=Kake+Da+Minar+NH16+Pahala+Bhubaneswar" target="_blank" rel="noopener" aria-label="Open Pahal outlet in Google Maps">
+            <div>
+              <svg class="map-pin" viewBox="0 0 52 52" fill="none">
+                <path d="M26 4C16.6 4 9 11.6 9 21c0 13 17 27 17 27s17-14 17-27c0-9.4-7.6-17-17-17Z" fill="#7A1F2B" stroke="#C9932B" stroke-width="1.5"/>
+                <circle cx="26" cy="21" r="7" fill="#F3E9D8"/>
+              </svg>
+              <span class="btn btn-outline-dark">Get Directions</span>
+            </div>
+          </a>
+        </div>
+
+      </div>
     </div>
   </section>
 
 </main>
 
-<a class="wa-float" href="https://wa.me/919090880099?text=Hi%20Patiala%20House%2C%20I%27d%20like%20to%20ask%20about%20a%20table." target="_blank" rel="noopener" aria-label="Chat with Patiala House on WhatsApp">
+<a class="wa-float" href="https://wa.me/91XXXXXXXXXX?text=Hi%20Kake%20Da%20Minar%2C%20I%27d%20like%20to%20ask%20about%20a%20table." target="_blank" rel="noopener" aria-label="Chat with Kake Da Minar on WhatsApp">
   <span class="wa-tooltip">Chat on WhatsApp</span>
   <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path d="M16 3C9.373 3 4 8.373 4 15c0 2.34.64 4.53 1.75 6.41L4 29l7.79-1.71A11.93 11.93 0 0 0 16 27c6.627 0 12-5.373 12-12S22.627 3 16 3Z" fill="#fff"/>
@@ -824,15 +887,15 @@
   <div class="wrap">
     <div class="foot-brand">
       <div class="thali" style="width:30px;height:30px;"></div>
-      <span class="display">Patiala House</span>
+      <span class="display">Kake Da Minar</span>
     </div>
-    <p style="max-width:420px; opacity:0.75;">Punjabi, North Indian &amp; Mughlai dining on KIIT Road, Patia — Bhubaneswar.</p>
+    <p style="max-width:420px; opacity:0.75;">Punjabi &amp; Hyderabadi biryani dining — Chandrasekharpur &amp; Pahal, Bhubaneswar.</p>
     <div class="foot-row">
-      <span>© 2026 Patiala House. All rights reserved.</span>
+      <span>© 2026 Kake Da Minar. All rights reserved.</span>
       <div class="foot-links">
-        <a href="tel:+919090880099">Call</a>
-        <a href="mailto:housepatiala8@gmail.com">Email</a>
-        <a href="https://www.facebook.com/patialahouse4/" target="_blank" rel="noopener">Facebook</a>
+        <a href="tel:+91XXXXXXXXXX">Call</a>
+        <a href="mailto:info@kakedaminar.in">Email</a>
+        <a href="https://www.facebook.com/kakedaminarlovers/" target="_blank" rel="noopener">Facebook</a>
       </div>
     </div>
   </div>
@@ -852,7 +915,7 @@
   });
 
   // Booking form -> emails the restaurant mailbox
-  const RESTAURANT_EMAIL = 'housepatiala8@gmail.com';
+  const RESTAURANT_EMAIL = 'info@kakedaminar.in'; // TODO: replace with the real inbox to receive bookings
   const bookingForm = document.getElementById('bookingForm');
   const formStatus = document.getElementById('formStatus');
 
@@ -864,6 +927,7 @@
       return;
     }
 
+    const outlet = document.getElementById('bf-outlet').value;
     const name = document.getElementById('bf-name').value.trim();
     const phone = document.getElementById('bf-phone').value.trim();
     const date = document.getElementById('bf-date').value;
@@ -874,10 +938,11 @@
       ? new Date(date + 'T00:00:00').toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' })
       : '';
 
-    const subject = `Table Booking Request — ${name} — ${dateReadable} ${time}`;
+    const subject = `Table Booking Request — ${outlet} — ${name} — ${dateReadable} ${time}`;
     const body =
 `New table booking request from the website:
 
+Outlet: ${outlet}
 Customer Name: ${name}
 Phone Number: ${phone}
 Booking Date: ${dateReadable}
@@ -891,7 +956,7 @@ Please confirm this booking with the customer by phone or WhatsApp.`;
     // Opens the user's email app with a pre-filled message to the restaurant.
     window.location.href = mailtoLink;
 
-    formStatus.textContent = 'Opening your email app to send this booking to Patiala House. If nothing opens, please call or WhatsApp us instead.';
+    formStatus.textContent = `Opening your email app to send this booking to the ${outlet} outlet. If nothing opens, please call or WhatsApp us instead.`;
     formStatus.className = 'form-status show ok';
     bookingForm.reset();
   });
